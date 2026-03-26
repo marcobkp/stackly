@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme tokens ──────────────────────────────────────────────────────────── */
+:root {
+  --th-bg:           248 250 252;  /* F8FAFC */
+  --th-bg-sec:       241 245 249;  /* f1f5f9 */
+  --th-card:         255 255 255;
+  --th-border:       226 232 240;  /* e2e8f0 */
+  --th-border-light: 241 245 249;
+  --th-text:         15  23  42;   /* 0f172a */
+  --th-text-sec:     71  85  105;  /* 475569 */
+  --th-text-muted:   100 116 139;  /* 64748b */
+  --th-primary:      59  130 246;  /* 3B82F6 */
+  --th-primary-fg:   255 255 255;
+  --th-radius: 0.5rem;
+}
+
+html.dark {
+  --th-bg:           15  23  42;   /* 0f172a */
+  --th-bg-sec:       30  41  59;   /* 1e293b */
+  --th-card:         30  41  59;   /* 1e293b */
+  --th-border:       51  65  85;   /* 334155 */
+  --th-border-light: 51  65  85;
+  --th-text:         241 245 249;  /* f1f5f9 */
+  --th-text-sec:     203 213 225;  /* cbd5e1 */
+  --th-text-muted:   148 163 184;  /* 94a3b8 */
+  --th-primary:      59  130 246;
+  --th-primary-fg:   255 255 255;
+}
+
+html.custom {
+  --th-card:  255 255 255;
+  --th-text:  15  23  42;
+  --th-text-sec: 71  85  105;
+  --th-text-muted: 100 116 139;
+  --th-border: 226 232 240;
+  --th-border-light: 241 245 249;
+  --th-bg-sec: 241 245 249;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────────── */
+@layer base {
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: rgb(var(--th-bg));
+    color: rgb(var(--th-text));
+    font-family: "Inter", system-ui, sans-serif;
+    font-feature-settings: "cv02","cv03","cv04","cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--th-border)); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgb(var(--th-text-muted)); }
+}
+
+/* ── Components ─────────────────────────────────────────────────────────────── */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all duration-150 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    background-color: rgb(var(--th-primary));
+    color: rgb(var(--th-primary-fg));
+    @apply btn shadow-sm;
+  }
+  .btn-primary:hover { filter: brightness(0.9); }
+
+  .btn-secondary {
+    background-color: rgb(var(--th-card));
+    color: rgb(var(--th-text));
+    border: 1px solid rgb(var(--th-border));
+    @apply btn shadow-sm;
+  }
+  .btn-secondary:hover { background-color: rgb(var(--th-bg-sec)); }
+
+  .btn-ghost {
+    color: rgb(var(--th-text-muted));
+    @apply btn;
+  }
+  .btn-ghost:hover {
+    background-color: rgb(var(--th-bg-sec));
+    color: rgb(var(--th-text));
+  }
+
+  .btn-danger {
+    @apply btn bg-red-500 text-white hover:bg-red-600 shadow-sm;
+  }
+
+  .input {
+    width: 100%;
+    background-color: rgb(var(--th-card));
+    border: 1px solid rgb(var(--th-border));
+    color: rgb(var(--th-text));
+    @apply rounded-lg px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-150;
+  }
+
+  .card {
+    background-color: rgb(var(--th-card));
+    border: 1px solid rgb(var(--th-border));
+    @apply rounded-xl shadow-card;
+  }
+
+  .label-chip {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-white;
+  }
+}
+
+/* ── Dark mode overrides for Tailwind utility classes ────────────────────────*/
+html.dark .bg-white   { background-color: rgb(var(--th-card)) !important; }
+html.dark .bg-slate-50,
+html.dark .bg-surface-50 { background-color: rgb(var(--th-bg)) !important; }
+html.dark .bg-slate-100 { background-color: rgb(var(--th-bg-sec)) !important; }
+html.dark .bg-slate-200 { background-color: rgb(var(--th-border)) !important; }
+
+html.dark .text-slate-900 { color: rgb(var(--th-text)) !important; }
+html.dark .text-slate-800 { color: rgb(var(--th-text)) !important; }
+html.dark .text-slate-700 { color: rgb(var(--th-text-sec)) !important; }
+html.dark .text-slate-600 { color: rgb(var(--th-text-muted)) !important; }
+html.dark .text-slate-500 { color: rgb(var(--th-text-muted)) !important; }
+html.dark .text-slate-400 { color: rgb(var(--th-text-muted) / 0.7) !important; }
+
+html.dark .border-slate-200 { border-color: rgb(var(--th-border)) !important; }
+html.dark .border-slate-100 { border-color: rgb(var(--th-border) / 0.6) !important; }
+html.dark .border-b { border-bottom-color: rgb(var(--th-border)); }
+html.dark .border-t { border-top-color: rgb(var(--th-border)); }
+html.dark .border-r { border-right-color: rgb(var(--th-border)); }
+
+html.dark .hover\:bg-slate-50:hover  { background-color: rgb(var(--th-bg-sec)) !important; }
+html.dark .hover\:bg-slate-100:hover { background-color: rgb(var(--th-bg-sec)) !important; }
+html.dark .divide-slate-200 > * + * { border-color: rgb(var(--th-border)) !important; }
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: rgb(var(--th-bg)) !important;
+  border-color: rgb(var(--th-border)) !important;
+  color: rgb(var(--th-text)) !important;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder { color: rgb(var(--th-text-muted)) !important; }
+
+/* ── Custom theme primary color overrides ────────────────────────────────────*/
+html.custom body,
+html.custom { background-color: var(--custom-bg, #F8FAFC) !important; }
+html.custom .bg-surface-50,
+html.custom .bg-slate-50 { background-color: var(--custom-bg, #F8FAFC) !important; }
+html.custom .btn-primary,
+html.custom .bg-primary-500 { background-color: var(--custom-primary, #3B82F6) !important; }
+html.custom .text-primary-700,
+html.custom .text-primary-600 { color: var(--custom-primary, #3B82F6) !important; }
+html.custom .border-primary-500,
+html.custom .border-primary-300 { border-color: var(--custom-primary, #3B82F6) !important; }
+html.custom .bg-primary-50  { background-color: color-mix(in srgb, var(--custom-primary, #3B82F6) 10%, white) !important; }
+html.custom .focus\:ring-primary-500:focus { --tw-ring-color: var(--custom-primary, #3B82F6) !important; }
+
+/* ── Drag & drop ────────────────────────────────────────────────────────────── */
+.dnd-drag-overlay  { @apply rotate-2 scale-105 shadow-modal opacity-95; }
+.sortable-ghost    { @apply opacity-30; }
